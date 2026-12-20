@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadSense · Road monitoring</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#overview"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1163ed"/><path d="M6 27L14 8M30 27L22 8" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M18 27V20M18 16V11" stroke="white" stroke-width="2.5"/></svg>RoadSense</a>
+<nav><a href="#overview" data-icon="grid">Overview</a><a href="#history" data-icon="clock">History</a><a href="#sensor" data-icon="pulse">Sensor lab</a></nav>
+<div class="status"><span id="api">Connecting</span><button id="info" title="System information" aria-label="System information" data-icon="info"></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>Overview</h1><div class="tools">
+<label class="select"><select id="mode" aria-label="Data source"><option value="demo">Demo data</option><option value="live">Live data</option></select></label>
+<button class="primary" id="export" data-icon="download">Export CSV</button>
+</div></div>
+<p hidden id="notice" role="status"></p>
+<section id="metrics"></section>
+<section id="lab" class="panel" hidden>
+<h2>Inspect a sensor window</h2>
+<p>Paste JSON with up to 100 rows in [ax, ay, az, gx, gy, gz] order. Preview stays in your browser.</p>
+<textarea id="input" spellcheck="false" aria-label="Sample rows" placeholder="[[0.1, 0, 9.81, 0, 0, 0], ...]"></textarea>
+<div class="tools"><button id="example">Load example</button><button id="preview">Preview</button><button class="primary" id="submit">Send to telemetry</button></div>
+<p id="feedback" role="status"></p>
+</section>
+<section id="signal">
+<div class="row"><h2>Sensor waveform</h2><div class="tools">
+<div class="tabs"><button id="acc" class="chosen">Accelerometer</button><button id="gyro">Gyroscope</button></div>
+<button id="pause" title="Pause updates" aria-label="Pause updates"></button></div></div>
+<div class="row meta"><div id="legend"></div><span id="source"></span></div>
+<div id="plot"><canvas aria-label="Three-axis sensor readings by elapsed time" role="img"></canvas><output hidden></output></div>
+</section>
+<section id="records" class="panel">
+<div class="row"><h2 id="tableTitle">Recent detections</h2><a id="all" href="#history" data-icon="arrow">View history</a>
+<select id="filter" hidden aria-label="Filter predictions"><option value="">All predictions</option><option value="POTHOLE">Pothole</option><option value="NOT_POTHOLE">No pothole</option></select></div>
+<div class="scroll"><table><thead><tr><th>Detection ID</th><th>Date & time</th><th>Device</th><th>Prediction</th><th>Location</th></tr></thead><tbody></tbody></table></div>
+<div id="pagination" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</section>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2>System information</h2><p id="details"></p><p>Demo data is simulated locally. Live data reads from the connected backend. Only sensor lab submissions write telemetry.</p><a href="/docs" target="_blank">Open API documentation ↗</a></dialog>
+</body></html>

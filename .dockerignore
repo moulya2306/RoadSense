@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!roadsense
+!roadsense/*.py
+!frontend
+!frontend/*
+roadsense/__pycache__
